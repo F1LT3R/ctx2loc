@@ -1,0 +1,1 @@
+Copyright Alistair MacDonald, © 2026, All Rights Reserved 

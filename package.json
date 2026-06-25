@@ -1,0 +1,31 @@
+{
+	"name": "ctx2loc",
+	"version": "1.0.0",
+	"description": "Calculate ideal module size (LOC) for a given LLM context window.",
+	"type": "module",
+	"main": "lib/app/ctx2loc.mjs",
+	"bin": {
+		"ctx2loc": "lib/app/ctx2loc.mjs"
+	},
+	"files": [
+		"lib",
+		"data",
+		"README.md",
+		"LICENSE.md"
+	],
+	"scripts": {
+		"start": "node lib/app/ctx2loc.mjs",
+		"interactive": "node lib/app/ctx2loc.mjs --interactive",
+		"serve": "node lib/server/server.mjs",
+		"open": "node lib/server/server.mjs & open http://localhost:8080 || echo 'open manually at http://localhost:8080'"
+	},
+	"keywords": [
+		"llm",
+		"context-window",
+		"loc",
+		"token-budget",
+		"module-size",
+		"code-generation"
+	],
+	"license": "See LICENSE.md"
+}

@@ -1,0 +1,12 @@
+{
+	"contextWindow": 128000,
+	"compactionBoundary": 0.6,
+	"tokensPerLoc": 4,
+	"taskInputInit": 500,
+	"taskInputChange": 300,
+	"errorTokSize": 200,
+	"errorTurnCount": 2,
+	"resolutionTokSize": 300,
+	"resolutionTurnCount": 1,
+	"thinkingBudget": 0
+}
