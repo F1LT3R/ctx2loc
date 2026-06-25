@@ -4,22 +4,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ctx2loc</title>
 <link rel="stylesheet" href="/vendor/tailwind.css">
-<link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer
-  src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js">
-</script>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script defer src="/vendor/katex/katex.min.js"></script>
 <script>
 function renderFormula() {
   const el = document.getElementById("formula-container")
   if (el && window.katex) {
     katex.render(`\\begin{aligned}
-      & C = ${'\\text{context window}'}      \\\\
-      & S = ${'\\text{system prompt}'}        \\\\
+      & C = {\\text{context window}}      \\\\
+      & S = {\\text{system prompt}}        \\\\
       & N = C - S                             \\\\
-      & T = ${'\\text{task overhead}'}        \\\\
-      & X = ${'\\text{error }'}\\times\\text{ turns} \\\\
-      & Y = ${'\\text{resolution }'}\\times\\text{ turns} \\\\
+      & T = {\\text{task overhead}}        \\\\
+      & X = {\\text{error }}\\times\\text{ turns} \\\\
+      & Y = {\\text{resolution }}\\times\\text{ turns} \\\\
       & A = N - T - X - Y                     \\\\
       & P = A \\times \\text{compaction}       \\\\
       & G = P - \\text{thinking budget}       \\\\
@@ -35,15 +32,15 @@ document.addEventListener("DOMContentLoaded", renderFormula)
 </script>
 <style>
   .katex-display { margin: 0 }
-  .katex .text { font-size: 0.85em }
+  .katex .text { font-size: 0.95em }
 </style>
 </head>
-<body class="min-h-dvh flex flex-col items-center justify-center bg-gray-950 text-gray-200 font-mono px-4 py-8">
+<body class="min-h-dvh flex flex-row items-start justify-center gap-8 bg-gray-950 text-gray-200 font-mono px-8 py-10" style="font-size: 1.2em">
 
-<div class="w-full max-w-xl mx-auto bg-gray-900 border border-gray-800 rounded-xl px-8 py-6 shadow-xl text-center mb-8">
+<div class="w-full max-w-sm shrink-0 bg-gray-900 border border-gray-800 rounded-xl px-8 py-6 shadow-xl text-center">
   <h2 class="text-lg font-bold text-blue-300 mb-4">ctx2loc — Variable Model</h2>
   <div id="formula-container"></div>
-  <div class="text-xs text-gray-500 mt-3 leading-relaxed space-y-1">
+  <div class="text-xs text-gray-500 mt-4 leading-relaxed space-y-1">
     <span>C = context window · S = system prompt · N = net window</span><br>
     <span>T = task overhead · X = error budget · Y = resolution budget</span><br>
     <span>A = after overhead · P = effective budget (× compaction)</span><br>
@@ -51,7 +48,9 @@ document.addEventListener("DOMContentLoaded", renderFormula)
   </div>
 </div>
 
-<ctx2loc-view></ctx2loc-view>
+<div class="flex-1 max-w-md">
+  <ctx2loc-view></ctx2loc-view>
+</div>
 
 <script type="module" src="/browser/ctx2loc-view.mjs"></script>
 </body>
