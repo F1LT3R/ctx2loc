@@ -1,40 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ctx2loc</title>
-<style>
-  body {
-    margin: 0
-    min-height: 100vh
-    display: flex
-    flex-direction: column
-    align-items: center
-    justify-content: center
-    background: #181825
-    color: #cdd6f4
-    font-family: monospace
-    padding: 2rem
-  }
-  .formula-block {
-    background: #11111b
-    border: 1px solid #313244
-    border-radius: 12px
-    padding: 1.5rem 2rem
-    margin-bottom: 2rem
-    text-align: center
-    max-width: 640px
-  }
-  .formula-block h2 {
-    color: #89b4fa
-    margin: 0 0 1rem
-  }
-  .formula-block .info {
-    font-size: 0.9em
-    color: #a6adc8
-    margin-top: 0.5rem
-  }
-</style>
+<link rel="stylesheet" href="/vendor/tailwind.css">
 <link rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer
@@ -64,19 +33,26 @@ function renderFormula() {
 }
 document.addEventListener("DOMContentLoaded", renderFormula)
 </script>
+<style>
+  .katex-display { margin: 0 }
+  .katex .text { font-size: 0.85em }
+</style>
 </head>
-<body>
-  <div class="formula-block">
-    <h2>ctx2loc — Variable Model</h2>
-    <div id="formula-container"></div>
-    <div class="info">
-      <span>C = context window &bull; S = system prompt &bull; N = net window</span><br>
-      <span>T = task overhead &bull; X = error budget &bull; Y = resolution budget</span><br>
-      <span>A = after overhead &bull; P = effective budget (× compaction)</span><br>
-      <span>G = generation budget (minus thinking) → LOC = G ÷ tokens/LOC</span>
-    </div>
+<body class="min-h-dvh flex flex-col items-center justify-center bg-gray-950 text-gray-200 font-mono px-4 py-8">
+
+<div class="w-full max-w-xl mx-auto bg-gray-900 border border-gray-800 rounded-xl px-8 py-6 shadow-xl text-center mb-8">
+  <h2 class="text-lg font-bold text-blue-300 mb-4">ctx2loc — Variable Model</h2>
+  <div id="formula-container"></div>
+  <div class="text-xs text-gray-500 mt-3 leading-relaxed space-y-1">
+    <span>C = context window · S = system prompt · N = net window</span><br>
+    <span>T = task overhead · X = error budget · Y = resolution budget</span><br>
+    <span>A = after overhead · P = effective budget (× compaction)</span><br>
+    <span>G = generation budget (minus thinking) → LOC = G ÷ tokens/LOC</span>
   </div>
-  <ctx2loc-view></ctx2loc-view>
-  <script type="module" src="/browser/ctx2loc-view.mjs"></script>
+</div>
+
+<ctx2loc-view></ctx2loc-view>
+
+<script type="module" src="/browser/ctx2loc-view.mjs"></script>
 </body>
 </html>

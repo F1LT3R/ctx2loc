@@ -16,8 +16,15 @@
 	"scripts": {
 		"start": "node lib/app/ctx2loc.mjs",
 		"interactive": "node lib/app/ctx2loc.mjs --interactive",
-		"serve": "node lib/server/server.mjs",
-		"open": "node lib/server/server.mjs & open http://localhost:8080 || echo 'open manually at http://localhost:8080'"
+		"build:css": "npx @tailwindcss/cli -i public/vendor/tailwind-input.css -o public/vendor/tailwind.css --content='./public/index.html,./lib/browser/ctx2loc-view.mjs'",
+		"serve": "npm run build:css && node lib/server/server.mjs",
+		"open": "npm run build:css && node lib/server/server.mjs & open http://localhost:8080 || echo 'open manually at http://localhost:8080'"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "^4.3.1",
+		"autoprefixer": "^10.5.2",
+		"postcss": "^8.5.15",
+		"tailwindcss": "^4.3.1"
 	},
 	"keywords": [
 		"llm",
