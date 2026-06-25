@@ -3,52 +3,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ctx2loc</title>
-<link rel="stylesheet" href="/vendor/tailwind.css">
+<link rel="stylesheet" href="/vendor/style.css">
 <link rel="stylesheet" href="/vendor/katex/katex.min.css">
 <script defer src="/vendor/katex/katex.min.js"></script>
 <script>
 function renderFormula() {
-  const el = document.getElementById("formula-container")
+  var el = document.getElementById("formula-container")
   if (el && window.katex) {
-    katex.render(`\\begin{aligned}
-      & C = {\\text{context window}}      \\\\
-      & S = {\\text{system prompt}}        \\\\
-      & N = C - S                             \\\\
-      & T = {\\text{task overhead}}        \\\\
-      & X = {\\text{error }}\\times\\text{ turns} \\\\
-      & Y = {\\text{resolution }}\\times\\text{ turns} \\\\
-      & A = N - T - X - Y                     \\\\
-      & P = A \\times \\text{compaction}       \\\\
-      & G = P - \\text{thinking budget}       \\\\
-      & \\text{LOC} = G \\div \\text{tokens/LOC}
-    \\end{aligned}`, el, {
-      displayMode: true,
-      throwOnError: false,
-      trust: true
-    })
+    katex.render(
+      "\\begin{aligned}" +
+        "  C &\\triangleq {\\text{context window}} \\\\" +
+        "  S &\\triangleq {\\text{system prompt}}   \\\\" +
+        "  N &= C - S \\\\" +
+        "  T &\\triangleq {\\text{task input}}      \\\\" +
+        "  X &\\triangleq E \\times \\text{turns}   \\\\" +
+        "  Y &\\triangleq R \\times \\text{turns}   \\\\" +
+        "  A &= N - T - X - Y \\\\" +
+        "  \\;\\;\\; &= C - S - T - X - Y \\\\" +
+        "  P &= A \\times \\gamma \\;(\\text{compaction}) \\\\" +
+        "  \\;\\;\\; &= (C - S - T - X - Y) \\times \\gamma \\\\" +
+        "  G &= P - H \\;(H = \\text{thinking}) \\\\" +
+        "  {\\ell} &= \\lfloor G \\div t \\rfloor \\; (t = \\text{tok/LOC})" +
+      "\\end{aligned}",
+      el, { displayMode: true, throwOnError: false, trust: true }
+    )
   }
 }
 document.addEventListener("DOMContentLoaded", renderFormula)
 </script>
 <style>
   .katex-display { margin: 0 }
-  .katex .text { font-size: 0.95em }
+  .katex .text   { font-size: .95em }
 </style>
 </head>
-<body class="min-h-dvh flex flex-row items-start justify-center gap-8 bg-gray-950 text-gray-200 font-mono px-8 py-10" style="font-size: 1.2em">
+<body style="font-size:1.2em">
 
-<div class="w-full max-w-sm shrink-0 bg-gray-900 border border-gray-800 rounded-xl px-8 py-6 shadow-xl text-center">
-  <h2 class="text-lg font-bold text-blue-300 mb-4">ctx2loc — Variable Model</h2>
+<div class="col-formula">
+  <div class="formula-title">ctx2loc — Variable Model</div>
   <div id="formula-container"></div>
-  <div class="text-xs text-gray-500 mt-4 leading-relaxed space-y-1">
-    <span>C = context window · S = system prompt · N = net window</span><br>
-    <span>T = task overhead · X = error budget · Y = resolution budget</span><br>
-    <span>A = after overhead · P = effective budget (× compaction)</span><br>
-    <span>G = generation budget (minus thinking) → LOC = G ÷ tokens/LOC</span>
+  <div class="formula-legend">
+    <span>γ = compaction &nbsp; H = thinking budget &nbsp; t = tokens/LOC</span><br>
+    <span>E = error × turns &nbsp; R = resolution × turns</span>
   </div>
 </div>
 
-<div class="flex-1 max-w-md">
+<div class="col-calc">
   <ctx2loc-view></ctx2loc-view>
 </div>
 
